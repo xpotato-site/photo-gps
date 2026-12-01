@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang='ja'>
+<head>
+  <meta charset='utf-8'>
+  <meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>写真の位置情報チェック | Xpotato Lab</title>
+  <link rel='stylesheet' href='./style.css'>
+  <script defer src='./exif.mjs'></script>
+  <script defer src='./main.mjs'></script>
+</head>
+<body id='bt'>
+  <main>
+    <header>
+      <p class='brand'>Xpotato Lab</p>
+      <h1>写真の位置情報チェック</h1>
+      <p>JPEGのExifに緯度・経度が記録されているか、この端末で確認します。</p>
+    </header>
+    <section class='panel' aria-labelledby='choose-label'>
+      <label id='choose-label' for='jpeg-file'>JPEGを1枚選ぶ</label>
+      <p id='scope' class='note'>先頭2 MiBまでの、画像データより前にあるExifが対象です。写真の表示・送信はしません。</p>
+      <div class='controls'>
+        <input id='jpeg-file' type='file' accept='.jpg,.jpeg,.jpe,image/jpeg' aria-describedby='scope'>
+        <button id='clear' type='button'>選択を解除</button>
+      </div>
+    </section>
+    <section class='panel result' aria-labelledby='result-title'>
+      <h2 id='result-title'>確認結果</h2>
+      <p id='status' role='status' aria-atomic='true'>未選択</p>
+      <dl>
+        <div><dt>Exif</dt><dd id='exif-status'>未確認</dd></div>
+        <div><dt>GPS</dt><dd id='gps-status'>未確認</dd></div>
+      </dl>
+      <button id='reveal' type='button' aria-expanded='false' aria-controls='coordinates' hidden>緯度・経度を表示</button>
+      <p id='coordinates' hidden></p>
+    </section>
+    <footer>対象のExif以外（XMPなど）や写っている景色から場所が分かる場合があります。位置情報の削除や写真の保存は行いません。</footer>
+    <noscript><p>確認にはJavaScriptを有効にしてください。</p></noscript>
+  </main>
+</body>
+</html>

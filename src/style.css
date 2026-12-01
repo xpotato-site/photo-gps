@@ -1,0 +1,31 @@
+#bt {
+  --bt-ink: #182e32; --bt-muted: #435c60; --bt-accent: #115d58;
+  --bt-paper: #fff; --bt-line: #c0d1cf; --bt-wash: #eff5f3;
+  margin: 0; background: var(--bt-wash); color: var(--bt-ink);
+  font: 1rem/1.65 system-ui, sans-serif; color-scheme: light;
+}
+#bt *, #bt *::before, #bt *::after { box-sizing: border-box; }
+#bt main { max-width: 47rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+#bt header { margin: 0 0 1.6rem; }
+#bt .brand { font-size: .875rem; font-weight: 750; color: var(--bt-accent); }
+#bt h1 { margin: .35rem 0 .7rem; line-height: 1.3; font-size: clamp(1.6rem, 5vw, 2.6rem); }
+#bt h2, #bt label { margin: 0; font-size: 1.1rem; font-weight: 700; }
+#bt p { margin: .55rem 0; }
+#bt .panel { margin: 1rem 0; padding: clamp(.95rem, 3vw, 1.5rem); background: var(--bt-paper); border: 1px solid var(--bt-line); border-radius: .65rem; }
+#bt .result { border-top: .25rem solid var(--bt-accent); }
+#bt .note, #bt footer { color: var(--bt-muted); font-size: .92rem; }
+#bt .controls { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+#bt input { flex: 1 1 14rem; min-width: 0; max-width: 100%; color: var(--bt-ink); font: inherit; }
+#bt button, #bt input::file-selector-button { min-height: 2.75rem; padding: .45rem .8rem; border: 1px solid var(--bt-accent); border-radius: .35rem; background: var(--bt-paper); color: var(--bt-accent); font: inherit; cursor: pointer; }
+#bt input::file-selector-button, #bt #reveal { background: var(--bt-accent); color: white; }
+#bt :focus-visible { outline: 3px solid #9c4700; outline-offset: 3px; }
+#bt #status { font-weight: 700; overflow-wrap: anywhere; }
+#bt dl { margin: .7rem 0; }
+#bt dl div { display: grid; grid-template-columns: 4rem 1fr; gap: .6rem; border-top: 1px solid var(--bt-line); padding: .35rem 0; }
+#bt dt { color: var(--bt-muted); } #bt dd { margin: 0; }
+#bt #coordinates { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#bt [hidden] { display: none; }
+@media (max-width: 26rem) {
+  #bt .controls { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  #bt input { width: 100%; }
+}
